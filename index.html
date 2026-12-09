@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV — Parwitasari, S.Pd.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <title>CV — Parwitasari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #6B1D2F;
-      --primary-light: #FDF2F4;
+      --primary-dark: #4A1220;
+      --primary-soft: #F9F2F4;
       --text-main: #1E293B;
       --text-muted: #475569;
       --border: #E2E8F0;
@@ -18,244 +19,245 @@
       --paper: #FFFFFF;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 4rem;
     }
 
-    /* Toolbar Atas */
+    /* Top Control Bar */
     .top-bar {
-      max-width: 880px;
-      margin: 0 auto 1rem auto;
+      max-width: 850px;
+      margin: 0 auto 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .status-badge {
       font-size: 0.8rem;
-      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--paper);
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
-      background: #E2E8F0;
-      color: var(--text-muted);
-      display: none;
+      border: 1px solid var(--border);
     }
-    .status-badge.active { display: inline-block; }
-    .status-badge.saving { background: #FEF3C7; color: #92400E; }
-    .status-badge.saved { background: #DCFCE7; color: #166534; }
-    .status-badge.error { background: #FEE2E2; color: #991B1B; }
 
-    .btn {
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
       font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.55rem 1rem;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--paper);
       color: var(--text-main);
       cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      transition: all 0.15s ease;
     }
-    .btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
-    .btn-primary {
+
+    button:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    button.primary {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
     }
-    .btn-primary:hover { background: #521523; }
 
-    /* Kertas CV */
+    button.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Main CV Paper */
     .cv-container {
-      max-width: 880px;
+      max-width: 850px;
       margin: 0 auto;
       background: var(--paper);
       border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
       overflow: hidden;
       border-top: 6px solid var(--primary);
     }
 
     .cv-content {
-      padding: 3rem 3.5rem;
+      padding: 2.75rem 3rem;
     }
 
-    /* Header dengan Foto HD */
+    /* Header */
     header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 2rem;
-      border-bottom: 2px solid var(--border);
       padding-bottom: 1.75rem;
+      border-bottom: 1.5px solid var(--border);
       margin-bottom: 1.75rem;
     }
 
-    .header-text {
+    .header-info {
       flex: 1;
     }
 
-    .photo-frame {
-      width: 120px;
-      height: 150px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2.5px solid var(--primary);
-      box-shadow: 0 4px 12px rgba(107, 29, 47, 0.15);
-      background: var(--primary-light);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      /* Fokus presisi ke wajah & gestur mikrofon pada foto 111.png */
-      object-position: 50% 34%;
-      transform: scale(1.45);
-      transform-origin: 50% 36%;
-      display: block;
-      image-rendering: -webkit-optimize-contrast;
-    }
-
-    .name {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: 2rem;
+    .header-info h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
       color: var(--primary);
-      letter-spacing: 0.5px;
+      line-height: 1.2;
       margin-bottom: 0.35rem;
     }
 
-    .headline {
+    .header-info .subtitle {
       font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
     }
 
     .contact-info {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      font-size: 0.9rem;
+      gap: 0.45rem 1.25rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
     .contact-info a {
       color: var(--primary);
       text-decoration: none;
-      font-weight: 500;
     }
-    .contact-info a:hover { text-decoration: underline; }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .photo-frame {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      flex-shrink: 0;
+      background: var(--primary-soft);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     /* Sections */
     section {
       margin-bottom: 1.75rem;
     }
 
-    h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.35rem;
-      margin-bottom: 1rem;
-      font-weight: 700;
+    section:last-child {
+      margin-bottom: 0;
     }
 
-    .summary {
+    h2 {
       font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--primary-soft);
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary-text {
+      font-size: 0.93rem;
       color: var(--text-main);
       text-align: justify;
     }
 
-    /* Timeline / Grid Items */
+    /* Timeline / Entry Items */
     .entry {
       display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1rem;
+      grid-template-columns: 110px 1fr;
+      gap: 0.5rem 1.25rem;
       margin-bottom: 1rem;
     }
 
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
     .entry-year {
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--primary);
       padding-top: 0.1rem;
     }
 
-    .entry-details ul {
-      list-style: none;
-      padding-left: 0;
+    .entry-body h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
     }
 
-    .entry-details li {
-      position: relative;
-      padding-left: 1rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.93rem;
-    }
-
-    .entry-details li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    /* Kompetensi Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .skill-card {
-      background: var(--primary-light);
-      border-left: 3px solid var(--primary);
-      padding: 0.75rem 1rem;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.9rem;
-    }
-
-    .skill-card strong {
-      display: block;
-      color: var(--primary);
-      margin-bottom: 0.2rem;
-    }
-
-    /* Motto */
-    .motto-box {
-      background: #F8FAFC;
-      border-left: 3px solid var(--text-muted);
-      padding: 0.85rem 1.25rem;
-      font-style: italic;
+    .entry-body .org {
+      font-size: 0.88rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      border-radius: 0 6px 6px 0;
+      margin-bottom: 0.25rem;
     }
 
-    /* Mode Edit Styling */
+    .entry-body ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .entry-body li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Skills / Fokus Materi */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(107, 29, 47, 0.15);
+    }
+
+    /* Editable Mode Highlight */
     [contenteditable="true"] {
       outline: 1.5px dashed #94A3B8;
-      padding: 2px 4px;
       border-radius: 4px;
+      padding: 2px 4px;
       background: #FFFBEB;
-      transition: background 0.2s;
     }
+
     [contenteditable="true"]:focus {
       outline: 2px solid var(--primary);
       background: #FFFFFF;
@@ -263,19 +265,18 @@
 
     /* Footer */
     footer {
-      max-width: 880px;
-      margin: 1.5rem auto 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 850px;
+      margin: 1rem auto 0;
+      text-align: center;
       font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .owner-trigger {
+    footer button.link-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--primary);
+      padding: 0;
       cursor: pointer;
       font-size: 0.8rem;
       text-decoration: underline;
@@ -292,7 +293,10 @@
       z-index: 100;
       padding: 1rem;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
       background: var(--paper);
@@ -300,13 +304,31 @@
       width: 100%;
       padding: 1.75rem;
       border-radius: 10px;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
     }
-    .modal h3 { margin-bottom: 0.5rem; color: var(--primary); }
-    .modal p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
 
-    .form-group { margin-bottom: 0.85rem; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .modal h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
     .form-group input {
       width: 100%;
       padding: 0.55rem 0.75rem;
@@ -324,187 +346,181 @@
 
     /* Responsive & Print */
     @media (max-width: 640px) {
-      .cv-content { padding: 1.75rem 1.25rem; }
+      .cv-content {
+        padding: 1.75rem 1.25rem;
+      }
+
       header {
         flex-direction: column-reverse;
         text-align: center;
         gap: 1.25rem;
       }
-      .contact-info { justify-content: center; }
-      .entry { grid-template-columns: 1fr; gap: 0.25rem; }
+
+      .contact-info {
+        justify-content: center;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
     }
 
     @media print {
-      body { background: #FFFFFF; padding: 0; }
-      .top-bar, footer, .modal-backdrop { display: none !important; }
-      .cv-container { box-shadow: none; border-radius: 0; border-top: 4px solid var(--primary); }
-      .cv-content { padding: 1.5rem 2rem; }
-      .photo-frame { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      [contenteditable="true"] { outline: none; background: transparent; }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+
+      .top-bar,
+      footer,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .cv-container {
+        box-shadow: none;
+        border-radius: 0;
+        border-top: 4px solid var(--primary);
+      }
+
+      .cv-content {
+        padding: 1.5rem 2rem;
+      }
+
+      .photo-frame {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    <div>
-      <span id="saveStatus" class="status-badge">Mode Edit Aktif</span>
-    </div>
-    <div style="display: flex; gap: 0.5rem;">
-      <button id="exitEditBtn" class="btn" style="display:none;" onclick="toggleEditMode(false)">Selesai Edit</button>
-      <button class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    <span class="status-badge" id="statusBadge">Mode Lihat</span>
+    <div class="btn-group">
+      <button id="toggleEditBtn" style="display: none;">Aktifkan Mode Edit</button>
+      <button id="saveGithubBtn" class="primary" style="display: none;">Simpan ke GitHub</button>
+      <button onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
   </div>
 
   <main class="cv-container">
-    <div class="cv-content" id="cvRoot">
-
+    <div class="cv-content">
       <header>
-        <div class="header-text">
-          <h1 class="name" data-field="name">PARWITASARI, S.Pd.</h1>
-          <div class="headline" data-field="headline">Pendidikan Ekonomi | Narasumber Organisasi</div>
+        <div class="header-info">
+          <h1 id="cvName" class="editable">Parwitasari, S.Pd.</h1>
+          <div id="cvSubtitle" class="subtitle editable">Sarjana Pendidikan Ekonomi · Trainer &amp; Pembicara Pengembangan Organisasi</div>
           <div class="contact-info">
-            <span data-field="birth">Magelang, 17 April 2003</span>
-            <span>•</span>
-            <a href="mailto:Parwitasari04@gmail.com" data-field="email">Parwitasari04@gmail.com</a>
-            <span>•</span>
-            <a href="https://instagram.com/tasariee_" target="_blank" rel="noopener" data-field="instagram">@tasariee_</a>
+            <span>Purworejo, Jawa Tengah</span>
+            <span>Instagram: <a href="https://instagram.com/tasariee_" target="_blank" rel="noopener">@tasariee_</a></span>
           </div>
         </div>
         <div class="photo-frame">
-          <img src="111.png" alt="Foto Profil Parwitasari, S.Pd." loading="eager" decoding="async" />
+          <img src="111.png" alt="Foto Parwitasari" />
         </div>
       </header>
 
       <section>
-        <h2>Profil Profesional</h2>
-        <p class="summary" data-field="summary">
-          Lulusan Sarjana Pendidikan Ekonomi Universitas Muhammadiyah Purworejo (UMPWR) dengan rekam jejak keorganisasian di berbagai organisasi kemahasiswaan tingkat himpunan hingga universitas. Berpengalaman sebagai narasumber di bidang kaderisasi, pengembangan sumber daya manusia, literasi, dan manajemen organisasi.
+        <h2>Profil Singkat</h2>
+        <p id="cvSummary" class="summary-text editable">
+          Lulusan Pendidikan Ekonomi Universitas Muhammadiyah Purworejo dengan rekam jejak aktif dalam kepemimpinan organisasi kemahasiswaan, pengkaderan, serta pelatihan pengembangan sumber daya manusia. Berpengalaman sebagai pemateri dan narasumber di berbagai forum kepemimpinan, administrasi organisasi, dan literasi.
         </p>
       </section>
 
       <section>
-        <h2>Riwayat Pendidikan</h2>
+        <h2>Pendidikan</h2>
         <div id="educationList"></div>
       </section>
 
       <section>
         <h2>Pengalaman Organisasi &amp; Kepemimpinan</h2>
-        <div id="orgList"></div>
+        <div id="organizationList"></div>
       </section>
 
       <section>
         <h2>Pengalaman Pemateri &amp; Narasumber</h2>
-        <div id="speakerList"></div>
+        <div id="speakingList"></div>
       </section>
 
       <section>
-        <h2>Kompetensi Utama</h2>
-        <div class="skills-grid" id="skillsList"></div>
+        <h2>Bidang Keahlian &amp; Fokus Materi</h2>
+        <div class="tags" id="skillsList"></div>
       </section>
-
-      <section style="margin-bottom: 0;">
-        <h2>Prinsip Hidup</h2>
-        <div class="motto-box" data-field="motto">
-          "Lari dari apa yang menyakitimu akan membuatmu semakin sakit, terlukalah sampai kau sembuh."
-        </div>
-      </section>
-
     </div>
   </main>
 
   <footer>
-    <span>© 2026 Parwitasari, S.Pd.</span>
-    <button class="owner-trigger" onclick="openOwnerModal()">Mode Pemilik (Edit CV)</button>
+    <p>Curriculum Vitae — Parwitasari · <button class="link-btn" id="openAuthBtn">Mode Pemilik</button></p>
   </footer>
 
-  <!-- Modal Pengaturan Pemilik -->
-  <div class="modal-backdrop" id="ownerModal">
+  <!-- Modal Token GitHub untuk Edit Langsung -->
+  <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3>Akses Pemilik CV</h3>
-      <p>Masukkan kredensial GitHub Anda agar setiap perubahan otomatis tersimpan permanen ke web publik. Token hanya disimpan di browser Anda sendiri.</p>
+      <h3>Akses Edit Pemilik</h3>
+      <p>Masukkan GitHub Personal Access Token (PAT) dengan izin <code>repo</code> untuk mengedit dan menyimpan CV langsung ke repositori.</p>
       <div class="form-group">
-        <label>GitHub Username</label>
-        <input type="text" id="ghUser" placeholder="contoh: parwitasari">
+        <label for="ghOwner">Username GitHub</label>
+        <input type="text" id="ghOwner" value="tasariee" />
       </div>
       <div class="form-group">
-        <label>Nama Repository</label>
-        <input type="text" id="ghRepo" placeholder="contoh: cv-parwitasari">
+        <label for="ghRepo">Nama Repositori</label>
+        <input type="text" id="ghRepo" value="CV-Parwitasari" />
       </div>
       <div class="form-group">
-        <label>GitHub Personal Access Token (Contents: Read &amp; Write)</label>
-        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx">
+        <label for="ghToken">Personal Access Token (PAT)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
       </div>
       <div class="modal-actions">
-        <button class="btn" onclick="closeOwnerModal()">Batal</button>
-        <button class="btn" onclick="startLocalEdit()">Edit Lokal Saja</button>
-        <button class="btn btn-primary" onclick="saveGitHubConfig()">Aktifkan Auto-Save</button>
+        <button id="closeAuthBtn">Batal</button>
+        <button id="confirmAuthBtn" class="primary">Masuk</button>
       </div>
     </div>
   </div>
 
   <script>
     const defaultData = {
-      name: "PARWITASARI, S.Pd.",
-      headline: "Pendidikan Ekonomi | Narasumber Organisasi",
-      birth: "Magelang, 17 April 2003",
-      email: "Parwitasari04@gmail.com",
-      instagram: "@tasariee_",
-      summary: "Lulusan Sarjana Pendidikan Ekonomi Universitas Muhammadiyah Purworejo (UMPWR) dengan rekam jejak keorganisasian di berbagai organisasi kemahasiswaan tingkat himpunan hingga universitas. Berpengalaman sebagai narasumber di bidang kaderisasi, pengembangan sumber daya manusia, literasi, dan manajemen organisasi.",
-      motto: "\"Lari dari apa yang menyakitimu akan membuatmu semakin sakit, terlukalah sampai kau sembuh.\"",
+      name: "Parwitasari, S.Pd.",
+      subtitle: "Sarjana Pendidikan Ekonomi · Trainer & Pembicara Pengembangan Organisasi",
+      summary: "Lulusan Pendidikan Ekonomi Universitas Muhammadiyah Purworejo dengan rekam jejak aktif dalam kepemimpinan organisasi kemahasiswaan, pengkaderan, serta pelatihan pengembangan sumber daya manusia. Berpengalaman sebagai pemateri dan narasumber di berbagai forum kepemimpinan, administrasi organisasi, dan literasi.",
       education: [
-        { year: "S1", items: ["Program Studi Pendidikan Ekonomi — Universitas Muhammadiyah Purworejo (UMPWR)"] },
-        { year: "MA", items: ["MA Darul 'Ulum Muhammadiyah Galur, Kulonprogo"] }
+        {
+          year: "2021 – 2025",
+          title: "S1 Pendidikan Ekonomi",
+          org: "Universitas Muhammadiyah Purworejo",
+          details: []
+        }
       ],
-      organizations: [
+      organization: [
         {
           year: "2024 – 2025",
-          items: [
-            "Ketua Umum — Forum Mahasiswa Beasiswa (FORMAWA) UMPWR",
-            "Dewan Pengawas — Himpunan Mahasiswa Pendidikan Ekonomi (HIMAPNOMI)",
-            "Ketua Bidang Internal — Koordinator Komisariat (KORKOM) IMM"
-          ]
-        },
-        {
-          year: "2023 – 2024",
-          items: [
-            "Ketua Umum — UKM Jam'iyyatul Qurra wal Huffadz (JQH) Al-Bayan",
-            "Ketua Bidang Organisasi — PK IMM Buya Hamka",
-            "Ketua Divisi Litbang — Himpunan Mahasiswa Pendidikan Ekonomi (HIMAPNOMI)"
-          ]
-        },
-        {
-          year: "2022 – 2023",
-          items: [
-            "Sekretaris Bidang RPK — PK IMM Buya Hamka",
-            "Sekretaris Divisi Litbang — Himpunan Mahasiswa Pendidikan Ekonomi (HIMAPNOMI)",
-            "Anggota Bidang Organisasi — UKM JQH Al-Bayan"
-          ]
-        },
-        {
-          year: "2021 – 2023",
-          items: [
-            "Anggota Bidang Perkaderan — Pimpinan Daerah Ikatan Pelajar Muhammadiyah (PD IPM) Kulonprogo"
+          title: "Ketua Umum",
+          org: "Forum Mahasiswa Beasiswa Universitas Muhammadiyah Purworejo",
+          details: [
+            "Memimpin koordinasi program kerja, pembinaan anggota penerima beasiswa, serta sinergi kelembagaan di tingkat universitas."
           ]
         }
       ],
       speaking: [
         {
-         speaking: [
-          {
-            year: "2026",
-            items: [
-              "Narasumber — Pemilihan Ketua Umum dan Wakil Ketua Umum HIMAPNOMI",
-              "Pemateri — Upgrading Human Resource Training, PC IMM Purworejo",
-              "Pemateri — Bedah Tanfidz, IMM UMPWR",
-              "Pemateri — Darul Arqam Dasar (DAD), PK IMM Ibnu Taimiyah UMPWR",
-              "Pemateri — Darul Arqam Dasar (DAD), PK IMM Ibnu Sina UMPWR",
-              "Pemateri — Darul Arqam Dasar (DAD), PK IMM Buya Hamka UMPWR",
-              "Pemateri — Latihan Administrasi Kepemimpinan dan Manajemen Organisasi (LAKMO), PK IMM Ibnu Taimiyah UMPWR",
-              "Pemateri — Diklat dan Makrab, UKM JQH Al-Bayan",
-              "Pemateri — Pra Mustang, UKM JQH Al-Bayan"
-            ]
-          },
+          year: "2026",
+          items: [
+            "Narasumber — Pemilihan Ketua Umum dan Wakil Ketua Umum HIMAPNOMI",
+            "Pemateri — Upgrading Human Resource Training, PC IMM Purworejo",
+            "Pemateri — Bedah Tanfidz, IMM UMPWR",
+            "Pemateri — Darul Arqam Dasar (DAD), PK IMM Ibnu Taimiyah UMPWR",
+            "Pemateri — Darul Arqam Dasar (DAD), PK IMM Ibnu Sina UMPWR",
+            "Pemateri — Darul Arqam Dasar (DAD), PK IMM Buya Hamka UMPWR",
+            "Pemateri — Latihan Administrasi Kepemimpinan dan Manajemen Organisasi (LAKMO), PK IMM Ibnu Taimiyah UMPWR",
+            "Pemateri — Diklat dan Makrab, UKM JQH Al-Bayan",
+            "Pemateri — Pra Mustang, UKM JQH Al-Bayan"
           ]
         },
         {
@@ -520,181 +536,167 @@
         }
       ],
       skills: [
-        { title: "Kepemimpinan & Manajemen Organisasi", desc: "Perencanaan strategis dan koordinasi lintas organisasi." },
-        { title: "Public Speaking & Pelatihan", desc: "Penyampaian materi forum diskusi, pelatihan kepemimpinan, dan pengembangan SDM." },
-        { title: "Kaderisasi & Pengembangan SDM", desc: "Penguatan internal dan pendampingan kader." },
-        { title: "Riset & Literasi", desc: "Pengelolaan penelitian, pengembangan keilmuan, dan bedah literatur/buku." }
+        "Kepemimpinan & Manajemen Organisasi",
+        "Public Speaking & Fasilitasi Pelatihan",
+        "Pengkaderan & Pengembangan SDM",
+        "Administrasi & Tata Kelola Organisasi",
+        "Riset, Kepenulisan & Literasi"
       ]
     };
 
-    let cvData = structuredClone(defaultData);
-    let isEditMode = false;
-    let autoSaveTimer = null;
+    function renderCV(data) {
+      document.getElementById("cvName").textContent = data.name;
+      document.getElementById("cvSubtitle").textContent = data.subtitle;
+      document.getElementById("cvSummary").textContent = data.summary;
 
-    async function loadCV() {
-      try {
-        const res = await fetch('./cv-data.json?t=' + Date.now());
-        if (res.ok) cvData = await res.json();
-      } catch (e) {
-        const localDraft = localStorage.getItem('cv_local_draft');
-        if (localDraft) cvData = JSON.parse(localDraft);
-      }
-      renderCV();
-    }
+      const eduContainer = document.getElementById("educationList");
+      eduContainer.innerHTML = data.education.map(edu => `
+        <div class="entry">
+          <div class="entry-year editable">${edu.year}</div>
+          <div class="entry-body">
+            <h3 class="editable">${edu.title}</h3>
+            <div class="org editable">${edu.org}</div>
+            ${edu.details && edu.details.length ? `<ul>${edu.details.map(d => `<li class="editable">${d}</li>`).join("")}</ul>` : ""}
+          </div>
+        </div>
+      `).join("");
 
-    function renderCV() {
-      document.querySelectorAll('[data-field]').forEach(el => {
-        const field = el.getAttribute('data-field');
-        el.textContent = cvData[field] || '';
-        if (field === 'email') el.href = 'mailto:' + (cvData[field] || '');
-        if (field === 'instagram') el.href = 'https://instagram.com/' + (cvData[field] || '').replace(/^@/, '');
-      });
+      const orgContainer = document.getElementById("organizationList");
+      orgContainer.innerHTML = data.organization.map(org => `
+        <div class="entry">
+          <div class="entry-year editable">${org.year}</div>
+          <div class="entry-body">
+            <h3 class="editable">${org.title}</h3>
+            <div class="org editable">${org.org}</div>
+            ${org.details && org.details.length ? `<ul>${org.details.map(d => `<li class="editable">${d}</li>`).join("")}</ul>` : ""}
+          </div>
+        </div>
+      `).join("");
 
-      renderTimeline('educationList', cvData.education, 'education');
-      renderTimeline('orgList', cvData.organizations, 'organizations');
-      renderTimeline('speakerList', cvData.speaking, 'speaking');
-      renderSkills();
-    }
-
-    function renderTimeline(containerId, list, key) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = '';
-      list.forEach((entry, idx) => {
-        const div = document.createElement('div');
-        div.className = 'entry';
-        div.innerHTML = `
-          <div class="entry-year" data-list="${key}" data-idx="${idx}" data-prop="year">${entry.year}</div>
-          <div class="entry-details">
+      const speakContainer = document.getElementById("speakingList");
+      speakContainer.innerHTML = data.speaking.map(group => `
+        <div class="entry">
+          <div class="entry-year editable">${group.year}</div>
+          <div class="entry-body">
             <ul>
-              ${entry.items.map((item, i) => `<li data-list="${key}" data-idx="${idx}" data-item="${i}">${item}</li>`).join('')}
+              ${group.items.map(item => `<li class="editable">${item}</li>`).join("")}
             </ul>
           </div>
-        `;
-        container.appendChild(div);
-      });
+        </div>
+      `).join("");
+
+      const skillsContainer = document.getElementById("skillsList");
+      skillsContainer.innerHTML = data.skills.map(skill => `
+        <span class="tag editable">${skill}</span>
+      `).join("");
     }
 
-    function renderSkills() {
-      const container = document.getElementById('skillsList');
-      container.innerHTML = '';
-      cvData.skills.forEach((skill, idx) => {
-        const div = document.createElement('div');
-        div.className = 'skill-card';
-        div.innerHTML = `
-          <strong data-skill="${idx}" data-prop="title">${skill.title}</strong>
-          <span data-skill="${idx}" data-prop="desc">${skill.desc}</span>
-        `;
-        container.appendChild(div);
-      });
-    }
+    renderCV(defaultData);
 
-    function toggleEditMode(enable) {
-      isEditMode = enable;
-      document.querySelectorAll('[data-field], [data-list], [data-skill]').forEach(node => {
-        node.contentEditable = enable ? "true" : "false";
-      });
-      document.getElementById('exitEditBtn').style.display = enable ? 'inline-flex' : 'none';
-      const badge = document.getElementById('saveStatus');
-      badge.className = enable ? 'status-badge active' : 'status-badge';
-      badge.textContent = enable ? 'Mode Edit Aktif (Auto-Save)' : '';
-    }
+    // Mode Pemilik & Simpan ke GitHub
+    let isEditMode = false;
+    const statusBadge = document.getElementById("statusBadge");
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+    const saveGithubBtn = document.getElementById("saveGithubBtn");
+    const authModal = document.getElementById("authModal");
 
-    document.getElementById('cvRoot').addEventListener('input', (e) => {
-      if (!isEditMode) return;
-      const el = e.target;
-      if (el.dataset.field) {
-        cvData[el.dataset.field] = el.textContent.trim();
-      } else if (el.dataset.list) {
-        const { list, idx, prop, item } = el.dataset;
-        if (prop === 'year') cvData[list][idx].year = el.textContent.trim();
-        else cvData[list][idx].items[item] = el.textContent.trim();
-      } else if (el.dataset.skill !== undefined) {
-        cvData.skills[el.dataset.skill][el.dataset.prop] = el.textContent.trim();
+    function checkSavedAuth() {
+      const token = localStorage.getItem("cv_gh_token");
+      if (token) {
+        toggleEditBtn.style.display = "inline-block";
+        saveGithubBtn.style.display = "inline-block";
+        statusBadge.textContent = "Pemilik Terautentikasi";
       }
+    }
 
-      localStorage.setItem('cv_local_draft', JSON.stringify(cvData));
-      setStatus('Menyimpan perubahan...', 'saving');
-      clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(() => syncToGitHub(), 2000);
+    checkSavedAuth();
+
+    document.getElementById("openAuthBtn").addEventListener("click", () => {
+      authModal.classList.add("open");
     });
 
-    function setStatus(text, type) {
-      const badge = document.getElementById('saveStatus');
-      badge.textContent = text;
-      badge.className = `status-badge active ${type}`;
-    }
+    document.getElementById("closeAuthBtn").addEventListener("click", () => {
+      authModal.classList.remove("open");
+    });
 
-    async function syncToGitHub() {
-      const user = localStorage.getItem('gh_user');
-      const repo = localStorage.getItem('gh_repo');
-      const token = localStorage.getItem('gh_token');
+    document.getElementById("confirmAuthBtn").addEventListener("click", () => {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const token = document.getElementById("ghToken").value.trim();
+      if (!token) {
+        alert("Token tidak boleh kosong.");
+        return;
+      }
+      localStorage.setItem("cv_gh_owner", owner);
+      localStorage.setItem("cv_gh_repo", repo);
+      localStorage.setItem("cv_gh_token", token);
+      authModal.classList.remove("open");
+      checkSavedAuth();
+    });
 
-      if (!user || !repo || !token) {
-        setStatus('Tersimpan di browser (Mode Lokal)', 'saved');
+    toggleEditBtn.addEventListener("click", () => {
+      isEditMode = !isEditMode;
+      document.querySelectorAll(".editable").forEach(el => {
+        el.setAttribute("contenteditable", isEditMode ? "true" : "false");
+      });
+      toggleEditBtn.textContent = isEditMode ? "Matikan Mode Edit" : "Aktifkan Mode Edit";
+      statusBadge.textContent = isEditMode ? "Mode Edit Aktif" : "Mode Lihat";
+    });
+
+    saveGithubBtn.addEventListener("click", async () => {
+      const owner = localStorage.getItem("cv_gh_owner") || "tasariee";
+      const repo = localStorage.getItem("cv_gh_repo") || "CV-Parwitasari";
+      const token = localStorage.getItem("cv_gh_token");
+
+      if (!token) {
+        alert("Silakan masuk lewat Mode Pemilik terlebih dahulu.");
         return;
       }
 
-      const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/cv-data.json`;
-      try {
-        let sha = null;
-        const getRes = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (getRes.ok) {
-          const fileInfo = await getRes.json();
-          sha = fileInfo.sha;
-        }
+      // Matikan contenteditable sebelum serialisasi HTML
+      document.querySelectorAll(".editable").forEach(el => el.removeAttribute("contenteditable"));
+      isEditMode = false;
+      toggleEditBtn.textContent = "Aktifkan Mode Edit";
 
-        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(cvData, null, 2))));
+      saveGithubBtn.disabled = true;
+      saveGithubBtn.textContent = "Menyimpan...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const fileInfo = await getRes.json();
+
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
+
         const putRes = await fetch(apiUrl, {
-          method: 'PUT',
+          method: "PUT",
           headers: {
             Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: 'Auto-update CV via Web Editor',
-            content: contentBase64,
-            ...(sha ? { sha } : {})
+            message: "Update CV via browser editor",
+            content: encoded,
+            sha: fileInfo.sha
           })
         });
 
         if (putRes.ok) {
-          setStatus('Otomatis tersimpan ke Web Publik ✓', 'saved');
+          statusBadge.textContent = "Tersimpan ke GitHub!";
         } else {
-          setStatus('Gagal simpan ke GitHub (cek token)', 'error');
+          const err = await putRes.json();
+          alert("Gagal menyimpan: " + (err.message || putRes.statusText));
         }
-      } catch (err) {
-        setStatus('Koneksi terputus (tersimpan lokal)', 'error');
+      } catch (e) {
+        alert("Terjadi kesalahan jaringan: " + e.message);
+      } finally {
+        saveGithubBtn.disabled = false;
+        saveGithubBtn.textContent = "Simpan ke GitHub";
       }
-    }
-
-    function openOwnerModal() {
-      document.getElementById('ghUser').value = localStorage.getItem('gh_user') || '';
-      document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
-      document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
-      document.getElementById('ownerModal').classList.add('open');
-    }
-
-    function closeOwnerModal() {
-      document.getElementById('ownerModal').classList.remove('open');
-    }
-
-    function startLocalEdit() {
-      closeOwnerModal();
-      toggleEditMode(true);
-    }
-
-    function saveGitHubConfig() {
-      localStorage.setItem('gh_user', document.getElementById('ghUser').value.trim());
-      localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
-      localStorage.setItem('gh_token', document.getElementById('ghToken').value.trim());
-      closeOwnerModal();
-      toggleEditMode(true);
-    }
-
-    loadCV();
+    });
   </script>
 </body>
 </html>
